@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эйфория</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@300;400;700&display=swap');
+
+        @font-face {
+            font-family: 'Comfortaa';
+            font-style: normal;
+            font-weight: 300 700;
+            font-display: swap;
+            src: url('https://fonts.gstatic.com/s/comfortaa/v47/1Ptsg8LJRfWJmhDAuUs4QIFqL_KWxWMT.woff2') format('woff2');
+            unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+        }
+
+        @font-face {
+            font-family: 'Comfortaa';
+            font-style: normal;
+            font-weight: 300 700;
+            font-display: swap;
+            src: url('https://fonts.gstatic.com/s/comfortaa/v47/1Ptsg8LJRfWJmhDAuUs4SYFqL_KWxWMT.woff2') format('woff2');
+            unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+        }
+
+        @font-face {
+            font-family: 'Kalam';
+            font-style: normal;
+            font-weight: 300;
+            font-display: swap;
+            src: url('https://fonts.gstatic.com/s/kalam/v18/YA9Qr0Wd4kDdMtD6GgLL.ttf') format('truetype');
+            unicode-range: U+0030-0039, U+002C, U+002E, U+0025, U+003A;
+        }
+
+        @font-face {
+            font-family: 'Kalam';
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url('https://fonts.gstatic.com/s/kalam/v18/YA9dr0Wd4kDdMuhW.ttf') format('truetype');
+            unicode-range: U+0030-0039, U+002C, U+002E, U+0025, U+003A;
+        }
+
+        @font-face {
+            font-family: 'Kalam';
+            font-style: normal;
+            font-weight: 700;
+            font-display: swap;
+            src: url('https://fonts.gstatic.com/s/kalam/v18/YA9Qr0Wd4kDdMtDqHQLL.ttf') format('truetype');
+            unicode-range: U+0030-0039, U+002C, U+002E, U+0025, U+003A;
+        }
+
+        :root {
+            --font-family: 'Kalam', 'Comfortaa', 'Montserrat Alternates', sans-serif;
+            --blue: #5BCEFA;
+            --pink: #F5A9B8;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: transparent;
+            color: var(--white);
+            line-height: 1.5;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .euforia-container {
+            position: relative;
+            padding: 0.75rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.55rem;
+            width: 330px;
+            max-width: 92vw;
+        }
+
+        /* Title row: static glowing sparkles flanking ЗГТ */
+        .euforia-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+        }
+
+        .euforia-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: var(--white);
+            line-height: 1.2;
+        }
+
+        .sparkle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 9px;
+            height: 9px;
+            flex-shrink: 0;
+        }
+
+        .sparkle--blue {
+            color: var(--blue);
+            filter: drop-shadow(0 0 6px rgba(91, 206, 250, 0.85));
+        }
+
+        .sparkle--pink {
+            color: var(--pink);
+            filter: drop-shadow(0 0 6px rgba(245, 169, 184, 0.85));
+        }
+
+        /* Main sliding digit counter */
+        .euforia-text-wrapper {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--white);
+        }
+
+        #elapsed-display {
+            display: inline-flex;
+            align-items: flex-end;
+        }
+
+        .unit-label {
+            color: rgba(255, 255, 255, 0.88);
+            margin-left: 0.35em;
+            font-size: 1.05rem;
+            line-height: 1.5em;
+            font-weight: 400;
+        }
+
+        .digit-slot {
+            display: inline-block;
+            height: 1.5em;
+            overflow: hidden;
+            position: relative;
+            width: 0.62em;
+            vertical-align: bottom;
+        }
+
+        .digit-track {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+        }
+
+        .digit-track span {
+            display: block;
+            height: 1.5em;
+            line-height: 1.5em;
+            text-align: center;
+        }
+
+        .char-slot {
+            display: inline-block;
+            height: 1.5em;
+            line-height: 1.5em;
+            vertical-align: bottom;
+        }
+
+        /* Fixed-width spans for all other changing numbers to prevent jitter */
+        .mono-digit {
+            display: inline-block;
+            width: 0.6em;
+            text-align: center;
+        }
+
+        .mono-sep {
+            display: inline-block;
+            width: 0.28em;
+            text-align: center;
+        }
+
+        /* Equal-width breakdown pills */
+        .breakdown-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            width: 100%;
+            font-size: 0.82rem;
+        }
+
+        .chip {
+            display: block;
+            text-align: center;
+            padding: 0.24rem 0.55rem;
+            border-radius: 999px;
+            font-weight: 600;
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.04);
+            white-space: nowrap;
+        }
+
+        .chip--blue {
+            border-color: rgba(91, 206, 250, 0.45);
+        }
+
+        .chip--pink {
+            border-color: rgba(245, 169, 184, 0.45);
+        }
+
+        /* Dual-tone progress bar */
+        .progress-container {
+            width: 100%;
+            height: 7px;
+            background-color: rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            margin-top: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            overflow: visible;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue) 0%, var(--pink) 100%);
+            width: 0%;
+            border-radius: 999px;
+            position: relative;
+            min-width: 5px;
+            transition: width 0.2s ease-out;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            right: -3px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--white);
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+        }
+
+        /* Footer meta rows */
+        .meta-row {
+            width: 100%;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.75rem;
+            font-size: 0.74rem;
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        .percentage {
+            color: var(--white);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .start-date {
+            font-size: 0.68rem;
+            color: rgba(255, 255, 255, 0.58);
+            white-space: nowrap;
+        }
+
+        .milestone-row {
+            width: 100%;
+            text-align: center;
+            font-size: 0.74rem;
+            color: rgba(255, 255, 255, 0.82);
+            white-space: nowrap;
+        }
+
+        .milestone-row strong {
+            color: var(--pink);
+            font-weight: 700;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .digit-track,
+            .progress-bar {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="euforia-container">
+        <div class="euforia-header">
+            <span class="sparkle sparkle--blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="9" height="9">
+                    <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" />
+                </svg>
+            </span>
+            <span class="euforia-title">ЗГТ</span>
+            <span class="sparkle sparkle--pink" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="9" height="9">
+                    <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" />
+                </svg>
+            </span>
+        </div>
+
+        <div class="euforia-text-wrapper">
+            <span id="elapsed-display">0,0000000</span><span class="unit-label">года</span>
+        </div>
+
+        <div class="breakdown-row">
+            <span class="chip chip--blue" id="calendar-breakdown">0 г · 0 м · 0 д</span>
+            <span class="chip chip--pink" id="clock-breakdown">00:00:00</span>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="milestone-row" id="milestone-display"></div>
+
+        <div class="meta-row">
+            <span class="percentage" id="percentage-display">0,00 % · 1-й год</span>
+            <span class="start-date">с 11.12.26 · 15:12:40</span>
+        </div>
+
+    </div>
+
+    <script>
+        const TIME_ZONE = 'Europe/Madrid';
+        const START_DATE_STR = '2026-12-11';
+        const START_TIME_STR = '15:12:40';
+
+        const MILESTONES = [
+            { label: '1 час', add: { hours: 1 } },
+            { label: '5 часов', add: { hours: 5 } },
+            { label: '12 часов', add: { hours: 12 } },
+            { label: '1 день', add: { days: 1 } },
+            { label: '5 дней', add: { days: 5 } },
+            { label: '1 неделя', add: { weeks: 1 } },
+            { label: '2 недели', add: { weeks: 2 } },
+            { label: '1 месяц', add: { months: 1 } },
+            { label: '2 месяца', add: { months: 2 } },
+            { label: '3 месяца', add: { months: 3 } },
+            { label: '100 дней', add: { days: 100 } },
+            { label: '4 месяца', add: { months: 4 } },
+            { label: '5 месяцев', add: { months: 5 } },
+            { label: '6 месяцев', add: { months: 6 } },
+            { label: '7 месяцев', add: { months: 7 } },
+            { label: '8 месяцев', add: { months: 8 } },
+            { label: '9 месяцев', add: { months: 9 } },
+            { label: '10 месяцев', add: { months: 10 } },
+            { label: '11 месяцев', add: { months: 11 } },
+            { label: '1 год', add: { years: 1 } },
+            { label: '2 года', add: { years: 2 } },
+            { label: '3 года', add: { years: 3 } },
+            { label: '4 года', add: { years: 4 } },
+            { label: '5 лет', add: { years: 5 } },
+            { label: '6 лет', add: { years: 6 } },
+            { label: '7 лет', add: { years: 7 } },
+            { label: '8 лет', add: { years: 8 } },
+            { label: '9 лет', add: { years: 9 } },
+            { label: '10 лет', add: { years: 10 } }
+        ];
+
+        function pad2(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function toMonoHtml(text) {
+            let html = '';
+            for (let i = 0; i < text.length; i++) {
+                const ch = text[i];
+                if (ch >= '0' && ch <= '9') {
+                    html += `<span class="mono-digit">${ch}</span>`;
+                } else if (ch === ':' || ch === ',' || ch === '.') {
+                    html += `<span class="mono-sep">${ch}</span>`;
+                } else {
+                    html += ch;
+                }
+            }
+            return html;
+        }
+
+        function setMonoHtml(el, html) {
+            if (el.innerHTML !== html) {
+                el.innerHTML = html;
+            }
+        }
+
+        function pluralYearsRu(n) {
+            const mod10 = n % 10;
+            const mod100 = n % 100;
+            if (mod10 === 1 && mod100 !== 11) return 'год';
+            if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'года';
+            return 'лет';
+        }
+
+        function updateSlidingDisplay(formattedValue) {
+            const container = document.getElementById('elapsed-display');
+
+            if (container.children.length !== formattedValue.length) {
+                container.innerHTML = '';
+                for (let i = 0; i < formattedValue.length; i++) {
+                    const char = formattedValue[i];
+                    if (char >= '0' && char <= '9') {
+                        const slot = document.createElement('span');
+                        slot.className = 'digit-slot';
+
+                        const track = document.createElement('span');
+                        track.className = 'digit-track';
+                        track.dataset.currentDigit = '0';
+
+                        for (let cycle = 0; cycle < 2; cycle++) {
+                            for (let d = 0; d <= 9; d++) {
+                                const digitSpan = document.createElement('span');
+                                digitSpan.textContent = d;
+                                track.appendChild(digitSpan);
+                            }
+                        }
+
+                        slot.appendChild(track);
+                        container.appendChild(slot);
+                    } else {
+                        const charSpan = document.createElement('span');
+                        charSpan.className = 'char-slot';
+                        charSpan.textContent = char;
+                        container.appendChild(charSpan);
+                    }
+                }
+            }
+
+            for (let i = 0; i < formattedValue.length; i++) {
+                const char = formattedValue[i];
+                const slot = container.children[i];
+
+                if (char >= '0' && char <= '9') {
+                    const track = slot.querySelector('.digit-track');
+                    const targetDigit = parseInt(char, 10);
+                    const currentDigit = parseInt(track.dataset.currentDigit || '0', 10);
+
+                    if (currentDigit !== targetDigit) {
+                        if (targetDigit < currentDigit) {
+                            track.style.transition = 'transform 0.25s cubic-bezier(0.25, 1, 0.5, 1)';
+                            track.style.transform = `translateY(-${((10 + targetDigit) * 100) / 20}%)`;
+                            track.dataset.currentDigit = targetDigit.toString();
+
+                            setTimeout(() => {
+                                track.style.transition = 'none';
+                                track.style.transform = `translateY(-${(targetDigit * 100) / 20}%)`;
+                            }, 250);
+                        } else {
+                            track.style.transition = 'transform 0.25s cubic-bezier(0.25, 1, 0.5, 1)';
+                            track.style.transform = `translateY(-${(targetDigit * 100) / 20}%)`;
+                            track.dataset.currentDigit = targetDigit.toString();
+                        }
+                    }
+                } else if (slot.textContent !== char) {
+                    slot.textContent = char;
+                }
+            }
+        }
+
+        function formatRemainingRu(duration) {
+            if (duration.years > 0) return `${duration.years} г ${duration.months} м`;
+            if (duration.months > 0) return `${duration.months} м ${duration.days} д`;
+            if (duration.days > 0) return `${duration.days} д ${duration.hours} ч`;
+            if (duration.hours > 0) return `${duration.hours} ч ${duration.minutes} мин`;
+            if (duration.minutes > 0) return `${duration.minutes} мин ${pad2(duration.seconds)} с`;
+            return `${pad2(duration.seconds)} с`;
+        }
+
+        function startWidget() {
+            const startZoned = Temporal.PlainDate.from(START_DATE_STR)
+                .toPlainDateTime(START_TIME_STR)
+                .toZonedDateTime(TIME_ZONE);
+
+            const calendarEl = document.getElementById('calendar-breakdown');
+            const clockEl = document.getElementById('clock-breakdown');
+            const progressEl = document.getElementById('progress-bar');
+            const percentageEl = document.getElementById('percentage-display');
+            const milestoneEl = document.getElementById('milestone-display');
+
+            function tick() {
+                const now = Temporal.Now.zonedDateTimeISO(TIME_ZONE);
+
+                if (Temporal.ZonedDateTime.compare(now, startZoned) < 0) {
+                    updateSlidingDisplay('0,0000000');
+                    setMonoHtml(calendarEl, toMonoHtml('0 г · 0 м · 0 д'));
+                    setMonoHtml(clockEl, toMonoHtml('00:00:00'));
+                    progressEl.style.width = '0%';
+                    setMonoHtml(percentageEl, toMonoHtml('0,00 %'));
+                    setMonoHtml(milestoneEl, 'скоро · <strong>11 дек</strong>');
+                    requestAnimationFrame(tick);
+                    return;
+                }
+
+                const elapsed = now.since(startZoned, {
+                    largestUnit: 'year',
+                    smallestUnit: 'second'
+                });
+
+                const years = elapsed.years;
+                const lastAnniversary = startZoned.add({ years });
+                const nextAnniversary = startZoned.add({ years: years + 1 });
+
+                const yearDurationNs = Number(nextAnniversary.epochNanoseconds - lastAnniversary.epochNanoseconds);
+                const elapsedInYearNs = Number(now.epochNanoseconds - lastAnniversary.epochNanoseconds);
+                const fraction = yearDurationNs > 0 ? elapsedInYearNs / yearDurationNs : 0;
+                const exactYears = years + fraction;
+
+                updateSlidingDisplay(exactYears.toFixed(7).replace('.', ','));
+
+                setMonoHtml(calendarEl, toMonoHtml(`${elapsed.years} г · ${elapsed.months} м · ${elapsed.days} д`));
+                setMonoHtml(clockEl, toMonoHtml(`${pad2(elapsed.hours)}:${pad2(elapsed.minutes)}:${pad2(elapsed.seconds)}`));
+
+                const percentage = fraction * 100;
+                progressEl.style.width = Math.min(100, Math.max(0, percentage)) + '%';
+                setMonoHtml(percentageEl, toMonoHtml(`${percentage.toFixed(2).replace('.', ',')} % · ${years + 1}-й год`));
+
+                let nextMilestoneHtml = '';
+                for (const m of MILESTONES) {
+                    const target = startZoned.add(m.add);
+                    if (Temporal.ZonedDateTime.compare(now, target) < 0) {
+                        const rem = target.since(now, { largestUnit: 'year', smallestUnit: 'second' });
+                        nextMilestoneHtml = `цель <strong>${m.label}</strong> · через ${toMonoHtml(formatRemainingRu(rem))}`;
+                        break;
+                    }
+                }
+                if (!nextMilestoneHtml) {
+                    const nextYearTarget = startZoned.add({ years: years + 1 });
+                    const rem = nextYearTarget.since(now, { largestUnit: 'year', smallestUnit: 'second' });
+                    const targetYears = years + 1;
+                    nextMilestoneHtml = `цель <strong>${targetYears} ${pluralYearsRu(targetYears)}</strong> · через ${toMonoHtml(formatRemainingRu(rem))}`;
+                }
+                setMonoHtml(milestoneEl, nextMilestoneHtml);
+
+                requestAnimationFrame(tick);
+            }
+
+            tick();
+        }
+
+        (async () => {
+            if (typeof Temporal === 'undefined') {
+                const module = await import('https://esm.sh/temporal-polyfill');
+                globalThis.Temporal = module.Temporal;
+            }
+            startWidget();
+        })();
+    </script>
+</body>
+
+</html>

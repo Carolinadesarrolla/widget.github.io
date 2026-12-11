@@ -1,12 +1,29 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ru">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edad</title>
+    <title>Возраст</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@300;400;700&display=swap');
+
+        @font-face {
+            font-family: 'Comfortaa';
+            font-style: normal;
+            font-weight: 300 700;
+            font-display: swap;
+            src: url('https://fonts.gstatic.com/s/comfortaa/v47/1Ptsg8LJRfWJmhDAuUs4QIFqL_KWxWMT.woff2') format('woff2');
+            unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+        }
+        @font-face {
+            font-family: 'Comfortaa';
+            font-style: normal;
+            font-weight: 300 700;
+            font-display: swap;
+            src: url('https://fonts.gstatic.com/s/comfortaa/v47/1Ptsg8LJRfWJmhDAuUs4SYFqL_KWxWMT.woff2') format('woff2');
+            unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+        }
 
         @font-face {
             font-family: 'Kalam';
@@ -14,7 +31,7 @@
             font-weight: 300;
             font-display: swap;
             src: url('https://fonts.gstatic.com/s/kalam/v18/YA9Qr0Wd4kDdMtD6GgLL.ttf') format('truetype');
-            unicode-range: U+0030-0039, U+002C;
+            unicode-range: U+0030-0039, U+002C, U+002E, U+0025, U+003A;
         }
         @font-face {
             font-family: 'Kalam';
@@ -22,7 +39,7 @@
             font-weight: 400;
             font-display: swap;
             src: url('https://fonts.gstatic.com/s/kalam/v18/YA9dr0Wd4kDdMuhW.ttf') format('truetype');
-            unicode-range: U+0030-0039, U+002C;
+            unicode-range: U+0030-0039, U+002C, U+002E, U+0025, U+003A;
         }
         @font-face {
             font-family: 'Kalam';
@@ -30,11 +47,11 @@
             font-weight: 700;
             font-display: swap;
             src: url('https://fonts.gstatic.com/s/kalam/v18/YA9Qr0Wd4kDdMtDqHQLL.ttf') format('truetype');
-            unicode-range: U+0030-0039, U+002C;
+            unicode-range: U+0030-0039, U+002C, U+002E, U+0025, U+003A;
         }
 
         :root {
-            --font-family: 'Kalam', 'Montserrat Alternates', sans-serif;
+            --font-family: 'Kalam', 'Comfortaa', 'Montserrat Alternates', sans-serif;
             --primary-color: #ff6464;
             --bg-color: #ffffff;
             --text-color: #213547;
@@ -151,7 +168,7 @@
 <body>
     <div class="age-container">
         <div class="edad-text-wrapper">
-            <span class="edad" id="age-display"></span><span class="edad">&nbsp;Jahre</span>
+            <span class="edad" id="age-display"></span><span class="edad">&nbsp;года</span>
         </div>
         <div class="percentage" id="percentage-display"></div>
         <div class="progress-container">
@@ -271,7 +288,7 @@
             // Update progress bar and percentage text
             const percentage = fraction * 100;
             document.getElementById('progress-bar').style.width = percentage + '%';
-            document.getElementById('percentage-display').innerText = percentage.toFixed(2).replace('.', ',') + '%';
+            document.getElementById('percentage-display').innerText = percentage.toFixed(2).replace('.', ',') + ' %';
 
             requestAnimationFrame(updateAge);
         }
