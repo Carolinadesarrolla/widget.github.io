@@ -135,7 +135,7 @@
             align-items: flex-end;
             justify-content: center;
             font-weight: 700;
-            font-size: 1.4rem;
+            font-size: 1.2rem;
             color: var(--white);
         }
 
@@ -147,9 +147,9 @@
         .unit-label {
             color: rgba(255, 255, 255, 0.88);
             margin-left: 0.35em;
-            font-size: 1.05rem;
+            font-size: 1.2rem;
             line-height: 1.5em;
-            font-weight: 400;
+            font-weight: 700;
         }
 
         .digit-slot {
@@ -157,7 +157,7 @@
             height: 1.5em;
             overflow: hidden;
             position: relative;
-            width: 0.62em;
+            width: 0.65em;
             vertical-align: bottom;
         }
 
@@ -197,34 +197,34 @@
             text-align: center;
         }
 
-        /* Equal-width breakdown pills at the bottom */
+        /* Bottom breakdown text with separator (no pills) */
         .breakdown-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.5rem;
-            width: 330px;
-            max-width: 92vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
             font-size: 0.82rem;
-        }
-
-        .chip {
-            display: block;
-            text-align: center;
-            padding: 0.24rem 0.55rem;
-            border-radius: 999px;
             font-weight: 600;
-            color: var(--white);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            background: rgba(255, 255, 255, 0.04);
             white-space: nowrap;
         }
 
+        .breakdown-sep {
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .chip--blue,
+        .chip--pink {
+            font-size: 0.82rem;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+
         .chip--blue {
-            border-color: rgba(91, 206, 250, 0.45);
+            color: rgba(91, 206, 250, 0.85);
         }
 
         .chip--pink {
-            border-color: rgba(245, 169, 184, 0.45);
+            color: rgba(245, 169, 184, 0.85);
         }
 
         /* Bottom corners */
@@ -292,8 +292,9 @@
     </main>
 
     <div class="breakdown-row">
-        <span class="chip chip--blue" id="calendar-breakdown">0 г · 0 м · 0 д</span>
-        <span class="chip chip--pink" id="clock-breakdown">00:00:00</span>
+        <span class="chip--blue" id="calendar-breakdown">0 г · 0 м · 0 д</span>
+        <span class="breakdown-sep" aria-hidden="true">|</span>
+        <span class="chip--pink" id="clock-breakdown">00:00:00</span>
     </div>
 
     <span class="percentage" id="percentage-display">0,00 % · 1-й год</span>
